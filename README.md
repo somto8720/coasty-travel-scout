@@ -1,40 +1,41 @@
-﻿# ✈️ Coasty Travel Deal Scout
+# Coasty Cybersecurity - Vulnerability Triage Console
 
-An autonomous AI agent built for the [Coasty](https://coasty.ai/) Hackathon that navigates Google Flights, wrestles with complex UI components (like dynamic date pickers and autocomplete dropdowns), and extracts the cheapest weekend flight deal from NYC to London.
+**A Hackathon Submission for [Coasty AI](https://coasty.ai/)**
 
-This project demonstrates the raw spatial reasoning and UI interaction capabilities of Coasty's Cloud API.
+This repository contains a fully autonomous Cybersecurity Agent built on Coasty. It executes a **60+ step real-world enterprise workflow**: triaging a backlog of incoming vulnerabilities (CVEs). 
 
-## 🚀 Features
-- **Zero Playwright / Puppeteer Setup**: Uses Coasty's /v1/tasks API to drive a cloud browser using natural language.
-- **Complex UI Navigation**: Successfully handles Google Flights autocomplete dropdowns and dynamic calendar pickers.
-- **Auto-Retry Resilience**: Built-in logic to automatically retry agent deployment if Coasty's compute capacity is temporarily exhausted.
-- **Flight Recorder**: Generates a frame-by-frame HTML telemetry report (	ravel_recorder.html) to visualize the agent's reasoning.
-- **Auto GIF Generation**: Stitches the Coasty screenshots into a 	ravel_replay.gif for easy sharing on social media.
+It autonomously navigates the National Vulnerability Database (NVD), finds 12 specific CVE records, opens their detail pages, and audits their CVSS V3/V4 Severity scores just like a human SOC analyst would.
 
-## 🛠️ Setup Instructions
+## 🚀 The Workflow (60+ Steps)
+1. **Initialize**: Opens Chrome, navigates to the National Vulnerability Database (`https://nvd.nist.gov/vuln/search`).
+2. **Audit Loop**: Iterates through 12 critical vulnerabilities (e.g. Log4j, Heartbleed, PrintNightmare).
+   - Clears the search box.
+   - Types the CVE ID and clicks Search.
+   - Visually locates and clicks the corresponding CVE link in the search results table.
+   - Scrolls down the detail record to review the CVSS Severity score.
+   - Uses the browser 'Back' button to return to the search page.
+3. **Telemetry**: Synthesizes every visual frame into an `audit_replay.gif` demonstrating the AI's autonomous control.
+
+## 🛠️ How to Run Locally
+
+Because Coasty's backend servers often experience high load, this script uses **Coasty's Local Mode**. The AI still makes the decisions in the cloud, but the script takes physical control of your local mouse and keyboard to execute them securely and immediately.
 
 ### Prerequisites
-Make sure you have [uv](https://github.com/astral-sh/uv) installed to handle Python dependencies instantly.
+1. **Python 3.12** and `uv` installed.
+2. Set your Coasty API Key:
+   ```powershell
+   $env:COASTY_API_KEY="sk-coasty-live-..."
+   ```
 
-### 1. Set your API Key
-Set your Coasty API key in your environment or directly inside the .bat file:
-`ash
-set COASTY_API_KEY=sk-coasty-...
-`
+### Execution
+1. Double click `RUN_CVE_AUDIT.bat` or run:
+   ```powershell
+   .\RUN_CVE_AUDIT.bat
+   ```
+2. **WARNING**: The AI will physically take control of your mouse. Do NOT touch your mouse or keyboard while the audit is running.
+3. To emergency abort, move your mouse to any of the 4 extreme corners of your screen.
 
-### 2. Run the Agent
-We provide a simple batch script that installs dependencies (equests, pillow) and launches the cloud agent:
-`ash
-RUN_TRAVEL_AGENT.bat
-`
+## 🎥 Output
+Once the script completes all 12 goals, it generates an `cve_audit_replay.gif` in the root folder, compiling every decision frame the model looked at.
 
-### 3. View the Results
-When the agent finishes, it will automatically download the telemetry and generate:
-1. 	ravel_recorder.html: Open this in your browser to see a frame-by-frame breakdown of every click, move, and thought the AI had.
-2. 	ravel_replay.gif: An animated replay of the agent navigating Google Flights.
-
-## 📁 Repository Structure
-* 	ravel_agent.py: The main script that interfaces with the Coasty Cloud API, handles capacity retries, and generates the telemetry GIF/HTML.
-* RUN_TRAVEL_AGENT.bat: Quick-start launcher.
-* local_travel.py: A local fallback version of the agent that uses pyautogui and mss to run the exact same workflow locally on your physical screen (useful when cloud servers are full).
-* scratch_fetch.py: A utility script to manually fetch screenshots and generate reports from past run IDs.
+*Built for the Coasty S26 Hackathon.*
